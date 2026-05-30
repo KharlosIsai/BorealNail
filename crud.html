@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD - Boreal Nails</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Boreal Nails</h1>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="crud.html">CRUD</a>
+        <a href="basedatos.html">Base de Datos</a>
+        <a href="logica.html">Lógica</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="equipo.html">Equipo</a>
+    </nav>
+</header>
+
+<section>
+
+    <h2>Gestión de Citas</h2>
+
+    <div class="card">
+
+        <input type="text" id="nombre" placeholder="Nombre del cliente">
+
+        <input type="text" id="telefono" placeholder="Teléfono">
+
+        <input type="text" id="servicio" placeholder="Servicio">
+
+        <br><br>
+
+        <button onclick="crearCliente()">Crear</button>
+
+        <button onclick="actualizarCliente()">Actualizar</button>
+
+        <button onclick="eliminarCliente()">Eliminar</button>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Listado de Citas</h2>
+
+    <table id="tablaClientes">
+
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Servicio</th>
+        </tr>
+
+    </table>
+
+</section>
+
+<footer>
+
+    <p>WhatsApp: 3506154146</p>
+
+    <p>Correo: sharacardona03@gmail.com</p>
+
+</footer>
+
+<script>
+
+let clientes = [];
+
+function crearCliente(){
+
+    let nombre = document.getElementById("nombre").value;
+    let telefono = document.getElementById("telefono").value;
+    let servicio = document.getElementById("servicio").value;
+
+    let cliente = {
+        id: clientes.length + 1,
+        nombre,
+        telefono,
+        servicio
+    };
+
+    clientes.push(cliente);
+
+    mostrarClientes();
+
+}
+
+function mostrarClientes(){
+
+    let tabla = document.getElementById("tablaClientes");
+
+    tabla.innerHTML = `
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Servicio</th>
+        </tr>
+    `;
+
+    clientes.forEach(cliente => {
+
+        tabla.innerHTML += `
+        <tr>
+            <td>${cliente.id}</td>
+            <td>${cliente.nombre}</td>
+            <td>${cliente.telefono}</td>
+            <td>${cliente.servicio}</td>
+        </tr>
+        `;
+    });
+
+}
+
+function actualizarCliente(){
+
+    let id = prompt("Ingrese el ID a actualizar");
+
+    let nuevoServicio = prompt("Nuevo servicio");
+
+    clientes.forEach(cliente => {
+
+        if(cliente.id == id){
+
+            cliente.servicio = nuevoServicio;
+
+        }
+
+    });
+
+    mostrarClientes();
+
+}
+
+function eliminarCliente(){
+
+    let id = prompt("Ingrese el ID a eliminar");
+
+    clientes = clientes.filter(cliente => cliente.id != id);
+
+    mostrarClientes();
+
+}
+
+</script>
+
+</body>
+</html>

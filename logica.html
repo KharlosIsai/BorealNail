@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lógica - Boreal Nails</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Boreal Nails</h1>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="crud.html">CRUD</a>
+        <a href="basedatos.html">Base de Datos</a>
+        <a href="logica.html">Lógica</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="equipo.html">Equipo</a>
+    </nav>
+</header>
+
+<section>
+
+    <h2>Calculadora de Servicios</h2>
+
+    <div class="card">
+
+        <label>Seleccione un servicio:</label>
+
+        <br><br>
+
+        <select id="servicio">
+
+            <option value="30000">Manicure Tradicional - $30.000</option>
+
+            <option value="50000">Semipermanente - $50.000</option>
+
+            <option value="70000">Uñas Acrílicas - $70.000</option>
+
+            <option value="90000">Nail Art Premium - $90.000</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Cantidad:</label>
+
+        <br><br>
+
+        <input type="number" id="cantidad" value="1">
+
+        <br><br>
+
+        <button onclick="calcularTotal()">
+            Calcular Total
+        </button>
+
+        <br><br>
+
+        <h3 id="resultado"></h3>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>WhatsApp: 3506154146</p>
+
+    <p>Correo: sharacardona03@gmail.com</p>
+
+</footer>
+
+<script>
+
+function calcularTotal(){
+
+    let precio =
+    parseInt(document.getElementById("servicio").value);
+
+    let cantidad =
+    parseInt(document.getElementById("cantidad").value);
+
+    let total = precio * cantidad;
+
+    document.getElementById("resultado").innerHTML =
+    "Total a pagar: $" + total.toLocaleString();
+
+}
+
+</script>
+
+</body>
+</html>
